@@ -6,7 +6,7 @@
 <title>위밋 We.Meet — 대구·경북 로테이션 소개팅</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
 
 <!-- ============================================
@@ -1398,6 +1398,23 @@ src="https://www.facebook.com/tr?id=1377010317496207&ev=PageView&noscript=1"
   .faq-lead{display:block; color:var(--ivory); font-size:14.5px; margin-bottom:6px;}
   .faq-line{display:block; position:relative; padding-left:11px; margin-top:3px;}
   .faq-line::before{content:""; position:absolute; left:0; top:0.72em; width:4px; height:4px; border-radius:50%; background:var(--gold); opacity:0.6;}
+
+  /* ---------- 걱정 해소 후기 (손글씨 포스트잇) ---------- */
+  .worry-sec .section-head{text-align:center;}
+  .worry{margin:0 0 44px;}
+  .worry:last-child{margin-bottom:0;}
+  .worry-no{font-size:12px; color:var(--gold); letter-spacing:0.05em; margin:0 0 6px;}
+  .worry-q{font-family:var(--serif); font-size:20px; font-weight:700; line-height:1.4; margin:0 0 4px; color:var(--ivory);}
+  .worry-sub{font-size:13px; color:var(--taupe); margin:0 0 14px;}
+  .worry-note{border-radius:6px; padding:18px 16px; font-family:'Nanum Pen Script',cursive; font-size:23px; line-height:1.4; color:#2A2A35; margin:0 0 14px;}
+  .worry-lb{font-size:12px; color:var(--gold); margin:0 0 8px;}
+  .worry-img{display:block; width:100%; height:auto; border-radius:10px; cursor:zoom-in;}
+  #worry-zoom{position:fixed; inset:0; background:rgba(20,17,14,0.94); display:none; z-index:9999; overflow:auto; -webkit-overflow-scrolling:touch;}
+  #worry-zoom.on{display:flex; align-items:center; justify-content:center;}
+  #worry-zoom.big{align-items:flex-start; justify-content:flex-start;}
+  #worry-zoom img{width:100vw; height:auto; display:block;}
+  #worry-zoom.big img{width:220vw; max-width:none;}
+  #worry-zoom button{position:fixed; top:14px; right:14px; background:#F7F3EC; color:#221E1A; border:none; border-radius:20px; padding:8px 14px; font-size:13px; z-index:10000;}
 </style>
 </head>
 <body>
@@ -1729,6 +1746,52 @@ src="https://www.facebook.com/tr?id=1377010317496207&ev=PageView&noscript=1"
   </div>
 </section>
 
+<section class="worry-sec" id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">REAL REVIEW</span>
+      <h2>오기 전엔 다들<br>이런 걱정을 했어요</h2>
+    </div>
+    <div class="worry reveal">
+      <p class="worry-no">걱정 01</p>
+      <p class="worry-q">"솔직히 외모는 별로 아닐까?"</p>
+      <p class="worry-sub">다녀간 분들이 먼저 말해줬어요</p>
+      <div class="worry-note" style="background:#DFE6F3;">타 업체 소개팅 경험이 한번 있었는데 정말로! 위밋이 제일 잘생기셨고 스펙도 다들 너무 좋으세용~!!</div>
+      <p class="worry-lb">♥ 참가자분들이 직접 써주셨어요</p>
+      <img class="worry-img" src="images/worry-1.jpg" alt="참가자분들이 직접 쓴 포스트잇 후기" loading="lazy">
+    </div>
+    <div class="worry reveal">
+      <p class="worry-no">걱정 02</p>
+      <p class="worry-q">"처음인데 어색하면 어쩌지?"</p>
+      <p class="worry-sub">첫 참가자가 제일 많이 남긴 후기예요</p>
+      <div class="worry-note" style="background:#DCE8F5;">로테이션 소개팅 처음 나와봤는데 너무 즐거웠습니다. 제가 이렇게 말이 많은 사람인지 몰랐어요.</div>
+      <p class="worry-lb">♥ 참가자분들이 직접 써주셨어요</p>
+      <img class="worry-img" src="images/worry-2.jpg" alt="참가자분들이 직접 쓴 포스트잇 후기" loading="lazy">
+    </div>
+    <div class="worry reveal">
+      <p class="worry-no">걱정 03</p>
+      <p class="worry-q">"이상한 사람 나오면 어떡하지?"</p>
+      <p class="worry-sub">이상형·조건을 보고 자리를 구성해요</p>
+      <div class="worry-note" style="background:#F6DCDA;">다양한 로테이션 소개팅 중에서도 위밋이 가장 세심하게 이상형을 반영해주시는 것 같아요.</div>
+      <p class="worry-lb">♥ 참가자분들이 직접 써주셨어요</p>
+      <img class="worry-img" src="images/worry-3.jpg" alt="참가자분들이 직접 쓴 포스트잇 후기" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<div id="worry-zoom" role="dialog" aria-label="후기 사진 크게 보기"><button type="button">닫기 ✕</button><img alt="크게 본 포스트잇 후기"></div>
+<script>
+(function(){
+  var z=document.getElementById('worry-zoom'), zi=z.querySelector('img');
+  function close(){z.classList.remove('on','big'); document.body.style.overflow='';}
+  document.querySelectorAll('.worry-img').forEach(function(i){
+    i.addEventListener('click',function(){zi.src=i.src; z.classList.add('on'); document.body.style.overflow='hidden';});
+  });
+  zi.addEventListener('click',function(e){e.stopPropagation(); z.classList.toggle('big');});
+  z.addEventListener('click',close);
+})();
+</script>
+
 <!-- 달력 섹션은 2026-10에 제거함 (폼에서 날짜를 한 번만 고르도록). 날짜 데이터는 아래 JS의 MONTHS 배열 그대로 사용 -->
 
 <section class="final">
@@ -1827,7 +1890,6 @@ src="https://www.facebook.com/tr?id=1377010317496207&ev=PageView&noscript=1"
   </div>
 </section>
 
-<!-- 손글씨 후기 섹션: 나중에 신청폼 아래에 다시 넣을 예정 (images/postit-1~3.jpg) -->
 
 <footer>
   <div class="wrap">
