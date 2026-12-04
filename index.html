@@ -1313,7 +1313,7 @@ src="https://www.facebook.com/tr?id=1377010317496207&ev=PageView&noscript=1"
   #why .vs-note{color:rgba(247,243,236,0.45);}
 
   section.final{background:var(--dark); padding-top:56px;}
-  .final > .wrap > h2{color:var(--on-dark);}
+  .final > .wrap > h2{color:#F2C4BE;}
   .final > .wrap > p{color:var(--on-dark-sub) !important;}
   .final > .wrap > p.final-hot{color:var(--on-dark) !important;}
   .final > .wrap > p.final-hot{margin-bottom:10px !important;}
@@ -1796,7 +1796,7 @@ src="https://www.facebook.com/tr?id=1377010317496207&ev=PageView&noscript=1"
 
 <section class="final">
   <div class="wrap">
-    <h2 class="reveal" id="apply-top">망설이는 사이에도,<br>좋은 분들은 여기서 벌써<br>다른 인연을 만나고 있어요</h2>
+    <h2 class="reveal" id="apply-top">망설이는 사이에도,<br>좋은 분들은 여기서 벌써<br>다른 인연을 만나고 있어요!</h2>
     <p class="reveal final-hot">좋은 분들이 많이 신청해주셔서,<br>기수를 늘려도 <span class="nb">마감이 빨라지고 있어요🥹</span><br>미리 신청해주시면 그만큼 <span class="nb">더 잘 맞는 자리로 준비해드릴게요💛</span></p>
     <p class="reveal final-sub">신청은 부담 없이, <span class="nb">결제는 선정된 후에만 해요 :)</span></p>
 
@@ -1944,12 +1944,32 @@ src="https://www.facebook.com/tr?id=1377010317496207&ev=PageView&noscript=1"
   })();
 
   // 신청 버튼/달력 → "망설이는 사이에도" 제목이 화면 맨 위(상단 메뉴 바로 아래)에 오게 스크롤
+  // 내려가는 도중 위쪽 후기 사진(lazy)이 늦게 뜨면 페이지가 길어져서 덜 내려가는 문제가 있어서,
+  // 스크롤 후 몇 번 위치를 다시 맞춤. 사용자가 직접 화면을 만지면 보정은 멈춤.
   function scrollToApply(){
     const t = document.getElementById('apply-top') || document.getElementById('apply-form');
     if(!t) return;
     const nav = document.querySelector('.top-nav');
-    const offset = (nav ? nav.getBoundingClientRect().height : 0) + 24;
-    window.scrollTo({top: t.getBoundingClientRect().top + window.scrollY - offset, behavior:'smooth'});
+    function targetY(){
+      const offset = (nav ? nav.getBoundingClientRect().height : 0) + 24;
+      return Math.max(0, t.getBoundingClientRect().top + window.scrollY - offset);
+    }
+    window.scrollTo({top: targetY(), behavior:'smooth'});
+    let userMoved = false;
+    function stop(){ userMoved = true; }
+    window.addEventListener('touchstart', stop, {once:true, passive:true});
+    window.addEventListener('wheel', stop, {once:true, passive:true});
+    [700, 1300, 2000, 2800].forEach(function(ms){
+      setTimeout(function(){
+        if(userMoved) return;
+        const y = targetY();
+        if(Math.abs(window.scrollY - y) > 6) window.scrollTo({top: y, behavior:'smooth'});
+      }, ms);
+    });
+    setTimeout(function(){
+      window.removeEventListener('touchstart', stop);
+      window.removeEventListener('wheel', stop);
+    }, 3000);
   }
 
   // ===== 1차 신청폼 → 구글시트 전송 =====
