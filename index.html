@@ -2314,9 +2314,9 @@ src="https://www.facebook.com/tr?id=1377010317496207&ev=PageView&noscript=1"
         const labelText = ev.month + '/' + ev.day + '(' + dowNames[ev.dow] + ') ' + ev.time + (ev.special ? ' · ' + ev.special : '');
         const pill = document.createElement('label');
         pill.className = 'af-pill' + (ev.wait ? ' wait' : (ev.closed ? ' closed' : ''));
-        // 마감 + 대기: 고를 수 있게 두고, 시트로 가는 값 끝에 '(마감·대기)'를 붙임
+        // 마감 + 대기: 고를 수 있게 두고, 시트로 가는 값 끝에 '(대기)'를 붙임
         pill.innerHTML = ev.wait
-          ? '<input type="checkbox" class="af-timeslot-checkbox" value="' + labelText + ' (마감·대기)"><span>' + hourLabel(ev.time) + ' 마감<small>대기 신청</small></span>' + (ev.couples > 0 ? '<small class="af-couples">💕 ' + ev.couples + '커플 탄생</small>' : '')
+          ? '<input type="checkbox" class="af-timeslot-checkbox" value="' + labelText + ' (대기)"><span>' + hourLabel(ev.time) + ' 마감<small>대기 신청</small></span>' + (ev.couples > 0 ? '<small class="af-couples">💕 ' + ev.couples + '커플 탄생</small>' : '')
           : ev.closed
           ? '<input type="checkbox" disabled tabindex="-1"><span>' + hourLabel(ev.time) + '<br>마감</span>' + (ev.couples > 0 ? '<small class="af-couples">💕 ' + ev.couples + '커플 탄생</small>' : '')
           : '<input type="checkbox" class="af-timeslot-checkbox" value="' + labelText + '"><span>' + hourLabel(ev.time) + '</span>' + (ev.special ? '<em>' + ev.special + '</em>' : '');
