@@ -1309,6 +1309,26 @@ src="https://www.facebook.com/tr?id=1377010317496207&ev=PageView&noscript=1"
   .af-pill small.af-couples{display:block; margin-top:4px; text-align:center; font-size:11.5px; font-weight:700; color:var(--gold); letter-spacing:-0.2px;}
   .af-pill em{position:absolute; top:-8px; right:-4px; font-style:normal; font-size:10px; font-weight:700; color:#fff; background:var(--gold); border-radius:999px; padding:2px 6px; white-space:nowrap;}
 
+  /* ----- 일정 선택: 주차별 접기 + 출생연도 추천 표시 ----- */
+  .apply-form #af-timeslots-list{gap:0 !important;}
+  .af-week{border-top:1px solid var(--line);}
+  .af-week:last-of-type{border-bottom:1px solid var(--line);}
+  .af-week summary{list-style:none; display:flex; justify-content:space-between; align-items:center; padding:14px 2px; cursor:pointer; font-weight:800; font-size:15px;}
+  .af-week summary::-webkit-details-marker{display:none;}
+  .af-week summary small{display:block; font-size:11.5px; font-weight:600; color:var(--taupe); margin-top:2px;}
+  .af-week summary .wc{font-size:11.5px; font-weight:700; color:var(--taupe);}
+  .af-week summary .wc b{color:var(--gold);}
+  .af-week .wd{display:flex; flex-direction:column; gap:6px; padding:0 0 12px;}
+  .af-pill.v2 span{flex-direction:column; height:auto; min-height:54px; padding:8px 4px; border-radius:14px; gap:2px; line-height:1.2;}
+  .af-pill.v2 span small{font-size:11px; font-weight:600; color:var(--taupe); letter-spacing:-0.3px;}
+  .af-pill.v2 input:checked + span small{color:#fff;}
+  .af-pill.v2.rec span{border-color:var(--gold);}
+  .af-pill .af-rec{position:absolute; top:-8px; left:8px; z-index:1; font-style:normal; font-size:10px; font-weight:800; color:var(--gold); background:#fff; border:1px solid var(--gold); border-radius:999px; padding:1px 7px; white-space:nowrap;}
+  .af-reco{margin:0 0 10px; padding:10px 12px; border-radius:10px; background:rgba(192,57,43,0.07); font-size:13px; font-weight:700; line-height:1.5;}
+  .af-reco b{color:var(--gold);}
+  .af-reco small{display:block; font-weight:500; color:var(--taupe); font-size:11.5px;}
+
+
   /* ---------- 명암 리듬: 어두운 섹션 (왜 위밋 / 신청 구간) ---------- */
   :root{ --dark: #2A2220; --on-dark: #F7F3EC; --on-dark-sub: rgba(247,243,236,0.62); --on-dark-line: rgba(247,243,236,0.14); }
   section#why{background:var(--dark); color:var(--on-dark);}
@@ -1731,20 +1751,20 @@ src="https://www.facebook.com/tr?id=1377010317496207&ev=PageView&noscript=1"
         </div>
       </div>
       <div class="field">
+        <label for="af-birth">출생연도</label>
+        <input type="number" id="af-birth" name="출생연도" placeholder="예: 1995" min="1970" max="2008" required>
+      </div>
+      <div class="field">
         <label>가능하신 시간대를 모두 선택해주세요 :)</label>
         <p style="font-size:12px; color:var(--taupe); line-height:1.6; margin-bottom:10px;">가능한 시간을 넉넉히 골라주시면,<br><span class="nb">제일 잘 어울릴 만한 자리로</span> <span class="nb">배정해드릴 거예요 :)</span></p>
         <div id="af-timeslots-list" style="display:flex; flex-direction:column; gap:8px;"></div>
         <label class="af-timeslot" style="border-style:dashed; margin-top:2px;">
           <input type="checkbox" id="af-waitlist-checkbox" class="af-timeslot-checkbox" value="나중에 좋은 자리 연락">
-          <span>위의 일정과 관계없이<br>나중에 좋은 자리 있으면 연락주세요 :)</span>
+          <span>일정 상관없이 좋은자리 있으면 연락주세요 ❤️</span>
         </label>
         <input type="hidden" id="af-dates-hidden" name="날짜">
         <input type="hidden" id="af-sheet-month-hidden" name="시트월">
         <input type="hidden" id="af-waitlist-hidden" name="대기신청">
-      </div>
-      <div class="field">
-        <label for="af-birth">출생연도</label>
-        <input type="number" id="af-birth" name="출생연도" placeholder="예: 1995" min="1970" max="2008" required>
       </div>
       <div class="field">
         <label for="af-height">키 (cm)</label>
@@ -1814,7 +1834,7 @@ src="https://www.facebook.com/tr?id=1377010317496207&ev=PageView&noscript=1"
       <span class="eyebrow">참가 조건</span>
       <h2>이런 분들과 함께해요</h2>
     </div>
-    <p class="cond-note reveal" style="margin-top:0; margin-bottom:24px;"><span style="color:var(--gold); font-weight:700;">시간 들여 제출해주신 설문지를 꼼꼼히 보고,<br>잘 어울리는 분들끼리만 자리를 만들어요❤️</span><br>자리가 한정되어 있어,<br>신청하신 분들이 모두 <span class="nb">참여하시기는 어려워요🙏</span></p>
+    <p class="cond-note reveal" style="margin-top:0; margin-bottom:24px;"><span style="color:var(--gold); font-weight:700;">시간 들여 제출해주신 설문지를 꼼꼼히 보고,<br>잘 어울리는 분들끼리만 자리를 만들어요❤️</span><br><span class="nb">자기관리가 미흡하신 분들은</span> <span class="nb">참여가 어려워요🙏</span></p>
 
     <div class="cond-list reveal">
       <div class="cond-row"><span class="k">거주지</span><span class="v">대구 · 경북</span></div>
@@ -2068,8 +2088,8 @@ src="https://www.facebook.com/tr?id=1377010317496207&ev=PageView&noscript=1"
         var picked = checkedSlots.map(function(v){ var mm = /^(\d{1,2})\//.exec(v); return mm ? parseInt(mm[1],10) : null; }).filter(function(n){ return n !== null; });
         var target = null;
         if(picked.length){
-          var minMonth = Math.min.apply(null, picked);
-          target = MONTHS.filter(function(m){ return m.month === minMonth; })[0] || null;
+          // MONTHS는 시간순(10월→11월→12월→1월)이라, 선택한 달 중 첫 번째가 가장 이른 달 (12월+1월 같이 고르면 12월 시트)
+          target = MONTHS.filter(function(m){ return picked.indexOf(m.month) !== -1; })[0] || null;
         }
         if(!target){ target = MONTHS.filter(function(m){ return (m.bookableDays || []).length > 0; })[0] || MONTHS[0]; }
         document.getElementById('af-sheet-month-hidden').value = target.year + '.' + target.month + '월';
@@ -2192,14 +2212,54 @@ src="https://www.facebook.com/tr?id=1377010317496207&ev=PageView&noscript=1"
       times: ["14:00", "17:00"],
       dayTimes: { 5: ["14:00", "17:00", "20:00"], 18: ["20:00"], 24: ["20:00"] },
       closedSlots: {},
-      specials: {},
-      earlyBird: { days: [19, 20, 24, 25, 26, 27], until: "" } // 날짜 밑 '얼리버드 할인중' — until('YYYY-MM-DD', 한국시간) 넣으면 그날 지나 자동으로 사라짐, 비우면 계속 표시
+      specials: { 24: { "20:00": "다득표 특집" } },
+      // 회차별 남성 출생연도 범위 (신청폼에서 출생연도에 맞는 회차에 '추천' 표시)
+      lineup: {
+        12: {"14:00": "87~94", "17:00": "90~97"}, 13: {"14:00": "92~99", "17:00": "95~02"},
+        18: {"20:00": "91~98"}, 19: {"14:00": "87~94", "17:00": "90~97"}, 20: {"14:00": "86~93", "17:00": "95~02"},
+        24: {"20:00": "91~99"}, 25: {"14:00": "92~99", "17:00": "95~02"}, 26: {"14:00": "87~94", "17:00": "93~00"}, 27: {"14:00": "90~97", "17:00": "95~02"}
+      }
+    },
+    {
+      year: 2027, month: 1, label: "2027년 1월",
+      gridId: "cal-grid-1", labelId: "cal-month-label-1",
+      activeDays: [1, 2, 3, 8, 9, 10, 15, 16, 17, 22, 23, 24, 29, 30, 31],
+      bookableDays: [1, 2, 3, 8, 9, 10, 15, 16, 17, 22, 23, 24, 29, 30, 31],
+      closedDays: [],
+      formClosedDays: [],
+      couples: {},
+      waitDays: [],
+      times: ["14:00", "17:00"],
+      dayTimes: { 1: ["20:00"], 8: ["20:00"], 15: ["20:00"], 22: ["20:00"], 29: ["20:00"] },
+      closedSlots: {},
+      specials: {
+        9: { "14:00": "비흡연 특집" }, 10: { "14:00": "경북 특집" }, 16: { "17:00": "운동인 특집" },
+        22: { "20:00": "대구 특집" }, 24: { "17:00": "다득표 특집" }, 30: { "14:00": "외모 특집" }
+      },
+      lineup: {
+        1: {"20:00": "91~98"}, 2: {"14:00": "86~93", "17:00": "93~00"}, 3: {"14:00": "92~99", "17:00": "95~02"},
+        8: {"20:00": "93~00"}, 9: {"14:00": "91~98", "17:00": "94~01"}, 10: {"14:00": "92~99", "17:00": "87~94"},
+        15: {"20:00": "93~00"}, 16: {"14:00": "88~95", "17:00": "94~01"}, 17: {"14:00": "91~98", "17:00": "96~03"},
+        22: {"20:00": "92~99"}, 23: {"14:00": "93~00", "17:00": "94~01"}, 24: {"14:00": "86~93", "17:00": "91~98"},
+        29: {"20:00": "93~00"}, 30: {"14:00": "92~99", "17:00": "87~94"}, 31: {"14:00": "91~98", "17:00": "95~02"}
+      }
     }
   ];
   // 오늘 날짜(한국시간) 'YYYY-MM-DD'
   const TODAY_KST = new Date(Date.now() + 9*3600*1000).toISOString().slice(0,10);
+  // 얼리버드: 소개팅 5일 전까지 자동 표시 (한국시간 기준, 그 뒤엔 저절로 사라짐)
+  const EARLY_BIRD_DAYS_BEFORE = 5;
+  function isEarlyBird(y, mo, d){
+    return TODAY_KST <= new Date(Date.UTC(y, mo-1, d - EARLY_BIRD_DAYS_BEFORE)).toISOString().slice(0,10);
+  }
+  // '87~94' → [1987, 1994]
+  function parseRange(s){
+    const mm = /^(\d{2})~(\d{2})$/.exec(s || ''); if(!mm) return null;
+    const f = n => (n < 50 ? 2000 + n : 1900 + n);
+    return [f(parseInt(mm[1],10)), f(parseInt(mm[2],10))];
+  }
 
-  const ALL_EVENTS = []; // 신청폼 "가능한 시간대" 체크박스용 { year, month, day, dow, time, special } — bookableDays만 포함
+  const ALL_EVENTS = []; // 신청폼 "가능한 시간대"용 { year, month, day, dow, time, special, range } — bookableDays + 폼에 마감표시할 날짜
 
   function buildMonthEvents(m){
     const events = {};
@@ -2212,16 +2272,17 @@ src="https://www.facebook.com/tr?id=1377010317496207&ev=PageView&noscript=1"
         closed,
         special: (m.specials && m.specials[d] && m.specials[d][t]) || null
       }));
+      const rangeOf = t => parseRange(m.lineup && m.lineup[d] && m.lineup[d][t]);
       if(bookable){
         const dow = new Date(m.year, m.month-1, d).getDay();
         const slotClosed = (m.closedSlots && m.closedSlots[d]) || [];
-        const eb = m.earlyBird && m.earlyBird.days.includes(d) && (!m.earlyBird.until || TODAY_KST <= m.earlyBird.until);
-        events[d].forEach(ev => ALL_EVENTS.push({year:m.year, month:m.month, day:d, dow, time:ev.time, special:ev.special,
+        const eb = isEarlyBird(m.year, m.month, d);
+        events[d].forEach(ev => ALL_EVENTS.push({year:m.year, month:m.month, day:d, dow, time:ev.time, special:ev.special, range:rangeOf(ev.time),
           closed: slotClosed.includes(ev.time) || undefined, earlyBird: eb || undefined}));
       } else if(closed && (m.formClosedDays || []).includes(d)){
         const dow = new Date(m.year, m.month-1, d).getDay();
         const wait = (m.waitDays || []).includes(d);
-        events[d].forEach(ev => ALL_EVENTS.push({year:m.year, month:m.month, day:d, dow, time:ev.time, special:ev.special, closed:true,
+        events[d].forEach(ev => ALL_EVENTS.push({year:m.year, month:m.month, day:d, dow, time:ev.time, special:ev.special, range:rangeOf(ev.time), closed:true, past:true,
           wait: wait || undefined,
           couples:(m.couples && m.couples[d] && m.couples[d][ev.time]) || 0}));
       }
@@ -2293,39 +2354,110 @@ src="https://www.facebook.com/tr?id=1377010317496207&ev=PageView&noscript=1"
   }
   MONTHS.forEach(renderCalendar);
 
-  // ===== 신청폼의 "가능한 시간대" 체크박스 목록 — 위 ALL_EVENTS 재사용 =====
+  // ===== 신청폼의 "가능한 시간대" 목록 — 위 ALL_EVENTS 재사용 =====
+  // 주차별로 묶어 접고 펼치며, 출생연도(남)에 맞는 회차엔 '추천' 표시 (안 맞아도 전부 보이고 선택 가능)
   function populateApplyTimeslots(){
     const list = document.getElementById('af-timeslots-list');
     if(!list) return;
     const dowNames = ['일','월','화','수','목','금','토'];
     // 화면 표시만 '오후 2시'로 (시트로 가는 값은 '14:00' 그대로)
     const hourLabel = t => { const h = parseInt(t,10); return (h < 12 ? '오전 ' : '오후 ') + (h % 12 === 0 ? 12 : h % 12) + '시'; };
-    const byDay = {};
-    ALL_EVENTS
-      .slice()
-      .sort((a,b) => (a.month-b.month) || (a.day-b.day) || a.time.localeCompare(b.time))
-      .forEach(ev => {
-        const key = ev.month + '/' + ev.day;
-        if(!byDay[key]){
-          const card = document.createElement('div');
-          card.className = 'af-day' + (ev.closed ? ' is-closed' : '');
-          const dowCls = ev.dow === 6 ? 'sat' : (ev.dow === 0 ? 'sun' : '');
-          card.innerHTML = '<div class="af-day-date"><b>' + key + '</b><small class="' + dowCls + '">' + dowNames[ev.dow] + '요일</small>' + (ev.earlyBird && !ev.closed ? '<span class="af-eb">얼리버드<br>할인중</span>' : '') + '</div><div class="af-day-times"></div>';
-          list.appendChild(card);
-          byDay[key] = card.querySelector('.af-day-times');
-        }
-        // 값(value)은 예전과 똑같이 유지 → 구글시트·시트월 계산 그대로
-        const labelText = ev.month + '/' + ev.day + '(' + dowNames[ev.dow] + ') ' + ev.time + (ev.special ? ' · ' + ev.special : '');
-        const pill = document.createElement('label');
-        pill.className = 'af-pill' + (ev.wait ? ' wait' : (ev.closed ? ' closed' : ''));
-        // 마감 + 대기: 고를 수 있게 두고, 시트로 가는 값 끝에 '(대기)'를 붙임
-        pill.innerHTML = ev.wait
-          ? '<input type="checkbox" class="af-timeslot-checkbox" value="' + labelText + ' (대기)"><span>' + hourLabel(ev.time) + ' 마감<small>대기 신청</small></span>' + (ev.couples > 0 ? '<small class="af-couples">💕 ' + ev.couples + '커플 탄생</small>' : '')
-          : ev.closed
-          ? '<input type="checkbox" disabled tabindex="-1"><span>' + hourLabel(ev.time) + '<br>마감</span>' + (ev.couples > 0 ? '<small class="af-couples">💕 ' + ev.couples + '커플 탄생</small>' : '')
-          : '<input type="checkbox" class="af-timeslot-checkbox" value="' + labelText + '"><span>' + hourLabel(ev.time) + '</span>' + (ev.special ? '<em>' + ev.special + '</em>' : '');
-        byDay[key].appendChild(pill);
+    const yy = n => String(n % 100).padStart(2,'0');
+    const birthEl = document.getElementById('af-birth');
+    const form = document.getElementById('apply-form');
+    const gv = () => { const r = document.querySelector('input[name="성별"]:checked'); return r ? r.value : ''; };
+    const by = () => { const v = parseInt(birthEl ? birthEl.value : '', 10); return (v >= 1950 && v <= 2010) ? v : null; };
+    const isRec = ev => gv() === '남' && by() !== null && ev.range && by() >= ev.range[0] && by() <= ev.range[1];
+
+    const events = ALL_EVENTS.slice().sort((a,b) => (a.year-b.year) || (a.month-b.month) || (a.day-b.day) || a.time.localeCompare(b.time));
+    const periodOf = evs => { const f = evs[0], l = evs[evs.length-1]; const a = f.month + '/' + f.day, b = l.month + '/' + l.day; return a === b ? a : a + ' ~ ' + b; };
+    const groups = [];
+    const past = events.filter(e => e.past);
+    if(past.length) groups.push({ key:'past', title:'지난 회차', events:past, isPast:true });
+    let cur = null, prevT = null;
+    events.filter(e => !e.past).forEach(ev => {
+      const t = Date.UTC(ev.year, ev.month-1, ev.day);
+      if(!cur || (t - prevT) > 3*86400000){ // 4일 이상 떨어지면 새 주차
+        const wk = Math.ceil((ev.day + new Date(ev.year, ev.month-1, 1).getDay()) / 7);
+        cur = { key:'g' + groups.length, title: ev.month + '월 ' + wk + '주차', events: [] };
+        groups.push(cur);
+      }
+      cur.events.push(ev); prevT = t;
+    });
+    groups.forEach(g => { g.period = periodOf(g.events); });
+    const firstOpen = groups.filter(g => !g.isPast && g.events.some(e => !e.closed))[0];
+    let openKey = firstOpen ? firstOpen.key : null;
+    const sel = new Set();
+
+    function pillHtml(ev, val){
+      if(ev.wait){
+        return '<input type="checkbox" class="af-timeslot-checkbox" value="' + val + ' (대기)"' + (sel.has(val + ' (대기)') ? ' checked' : '') + '><span>' + hourLabel(ev.time) + ' 마감<small>대기 신청</small></span>' + (ev.couples > 0 ? '<small class="af-couples">💕 ' + ev.couples + '커플 탄생</small>' : '');
+      }
+      if(ev.closed){
+        return '<input type="checkbox" disabled tabindex="-1"><span>' + hourLabel(ev.time) + '<br>마감</span>' + (ev.couples > 0 ? '<small class="af-couples">💕 ' + ev.couples + '커플 탄생</small>' : '');
+      }
+      const rec = isRec(ev);
+      return '<input type="checkbox" class="af-timeslot-checkbox" value="' + val + '"' + (sel.has(val) ? ' checked' : '') + '><span>' + hourLabel(ev.time)
+        + (ev.range ? '<small>남 ' + yy(ev.range[0]) + '~' + yy(ev.range[1]) + '년생</small>' : '') + '</span>'
+        + (rec ? '<i class="af-rec">추천</i>' : '') + (ev.special ? '<em>' + ev.special + '</em>' : '');
+    }
+
+    function render(){
+      list.innerHTML = '';
+      const male = gv() === '남' && by() !== null;
+      const total = events.filter(e => !e.closed).length;
+      const recTotal = events.filter(e => !e.closed && isRec(e)).length;
+      const info = document.createElement('div'); info.className = 'af-reco';
+      info.innerHTML = male
+        ? by() + '년생에게 잘 맞는 회차 ' + recTotal + '개에 <b>추천</b> 표시를 했어요<small>추천이 아니어도 원하는 일정은 모두 선택할 수 있어요</small>'
+        : (gv() === '여' ? '원하는 남성 연령대의 회차를 골라주세요<small>각 회차의 남성 출생연도를 확인하고 여러 개 선택할 수 있어요</small>'
+          : '성별과 출생연도를 입력하면 잘 맞는 회차에 <b>추천</b> 표시를 해드려요<small>각 회차의 남성 출생연도를 확인하고 여러 개 선택할 수 있어요</small>');
+      list.appendChild(info);
+
+      groups.forEach(g => {
+        const det = document.createElement('details'); det.className = 'af-week';
+        if(g.key === openKey) det.open = true;
+        const tc = g.events.filter(e => !e.closed || g.isPast).length;
+        const rc = g.isPast ? 0 : g.events.filter(e => !e.closed && isRec(e)).length;
+        const right = g.isPast ? '마감' : ((rc ? '추천 <b>' + rc + '</b> · ' : '') + '전체 ' + g.events.filter(e => !e.closed).length);
+        det.innerHTML = '<summary><span>' + g.title + '<small>' + g.period + '</small></span><span class="wc">' + right + '</span></summary><div class="wd"></div>';
+        det.querySelector('summary').addEventListener('click', function(e){
+          e.preventDefault();
+          if(det.open){ det.open = false; if(openKey === g.key) openKey = null; return; }
+          list.querySelectorAll('details.af-week').forEach(x => { x.open = false; });
+          det.open = true; openKey = g.key;
+        });
+        const wd = det.querySelector('.wd');
+        const byDay = {};
+        g.events.forEach(ev => {
+          const key = ev.month + '/' + ev.day;
+          if(!byDay[key]){
+            const card = document.createElement('div');
+            card.className = 'af-day' + (ev.past ? ' is-closed' : '');
+            const dowCls = ev.dow === 6 ? 'sat' : (ev.dow === 0 ? 'sun' : '');
+            card.innerHTML = '<div class="af-day-date"><b>' + key + '</b><small class="' + dowCls + '">' + dowNames[ev.dow] + '요일</small>' + (ev.earlyBird && !ev.closed ? '<span class="af-eb">얼리버드<br>할인중</span>' : '') + '</div><div class="af-day-times"></div>';
+            wd.appendChild(card);
+            byDay[key] = card.querySelector('.af-day-times');
+          }
+          // 값(value)은 예전과 똑같이 유지 → 구글시트·시트월 계산 그대로
+          const val = ev.month + '/' + ev.day + '(' + dowNames[ev.dow] + ') ' + ev.time + (ev.special ? ' · ' + ev.special : '');
+          const pill = document.createElement('label');
+          pill.className = 'af-pill' + (ev.wait ? ' wait' : (ev.closed ? ' closed' : ' v2' + (isRec(ev) ? ' rec' : '')));
+          pill.innerHTML = pillHtml(ev, val);
+          byDay[key].appendChild(pill);
+        });
+        list.appendChild(det);
       });
+    }
+    list.addEventListener('change', function(e){
+      const t = e.target;
+      if(!t || !t.classList || !t.classList.contains('af-timeslot-checkbox')) return;
+      if(t.checked) sel.add(t.value); else sel.delete(t.value);
+    });
+    if(birthEl) birthEl.addEventListener('input', render);
+    document.querySelectorAll('input[name="성별"]').forEach(r => r.addEventListener('change', render));
+    if(form) form.addEventListener('reset', function(){ sel.clear(); setTimeout(render, 0); });
+    render();
   }
   // 신청폼이 화면에 보이는 동안 오른쪽 떠 있는 버튼 숨김 (폼 입력칸 가리지 않게)
   (function(){
@@ -2339,7 +2471,7 @@ src="https://www.facebook.com/tr?id=1377010317496207&ev=PageView&noscript=1"
   // 히어로 "가장 빠른 일정" 칸: 신청 가능한 첫 날짜 자동 표시
   (function(){
     var el = document.getElementById('hero-next'); if(!el) return;
-    var ev = ALL_EVENTS.filter(function(e){ return !e.closed; }).sort(function(a,b){ return (a.month-b.month)||(a.day-b.day); })[0];
+    var ev = ALL_EVENTS.filter(function(e){ return !e.closed; }).sort(function(a,b){ return (a.year-b.year)||(a.month-b.month)||(a.day-b.day); })[0];
     if(!ev){ el.style.display='none'; return; }
     var dn = ['일','월','화','수','목','금','토'];
     el.querySelector('b').textContent = ev.month + '/' + ev.day + '(' + dn[ev.dow] + ')';
