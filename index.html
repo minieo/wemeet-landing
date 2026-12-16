@@ -1440,7 +1440,13 @@ src="https://www.facebook.com/tr?id=1377010317496207&ev=PageView&noscript=1"
   .worry-sub{font-size:13px; color:var(--taupe); margin:0 0 14px;}
   .worry-note{border-radius:6px; padding:18px 16px; font-family:'Nanum Pen Script',cursive; font-size:23px; line-height:1.4; color:#2A2A35; margin:0 0 14px;}
   .worry-lb{font-size:12px; color:var(--gold); margin:0 0 8px;}
-  .worry-img{display:block; width:100%; height:auto; border-radius:10px; cursor:zoom-in;}
+  .worry-all{margin-top:4px;}
+ .worry-all>summary{list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:15px; font-weight:700; color:var(--gold); padding:14px 16px; border:1px solid currentColor; border-radius:12px; background:rgba(255,255,255,.5);}
+ .worry-all>summary::-webkit-details-marker{display:none;}
+ .worry-all>summary::after{content:"펼쳐보기 ▾"; font-size:12px; font-weight:500;}
+ .worry-all[open]>summary::after{content:"접기 ▴";}
+ .worry-all[open]>summary{margin-bottom:14px;}
+ .worry-img{display:block; width:100%; height:auto; border-radius:10px; cursor:zoom-in;}
   #worry-zoom{position:fixed; inset:0; background:rgba(20,17,14,0.94); display:none; z-index:9999; overflow:auto; -webkit-overflow-scrolling:touch;}
   #worry-zoom.on{display:flex; align-items:center; justify-content:center;}
   #worry-zoom.big{align-items:flex-start; justify-content:flex-start;}
@@ -1690,6 +1696,7 @@ src="https://www.facebook.com/tr?id=1377010317496207&ev=PageView&noscript=1"
       <span class="eyebrow">REAL REVIEW</span>
       <h2>오기 전엔 다들<br>이런 걱정을 했어요</h2>
     </div>
+    <details class="worry-all" open><summary>📝 실제 참여자 현장 찐후기</summary>
     <div class="worry reveal">
       <p class="worry-no">걱정 01</p>
       <p class="worry-q">"솔직히 외모는 별로 아닐까?"</p>
@@ -1714,6 +1721,7 @@ src="https://www.facebook.com/tr?id=1377010317496207&ev=PageView&noscript=1"
       <p class="worry-lb">♥ 참가자분들이 직접 써주셨어요</p>
       <img class="worry-img" src="images/worry-3.jpg" alt="참가자분들이 직접 쓴 포스트잇 후기" loading="lazy">
     </div>
+    </details>
   </div>
 </section>
 
@@ -2386,7 +2394,7 @@ src="https://www.facebook.com/tr?id=1377010317496207&ev=PageView&noscript=1"
     });
     groups.forEach(g => { g.period = periodOf(g.events); });
     const firstOpen = groups.filter(g => !g.isPast && g.events.some(e => !e.closed))[0];
-    let openKey = firstOpen ? firstOpen.key : null;
+    const openKeys = new Set(firstOpen ? [firstOpen.key] : []);
     const sel = new Set();
 
     function pillHtml(ev, val){
@@ -2416,16 +2424,14 @@ src="https://www.facebook.com/tr?id=1377010317496207&ev=PageView&noscript=1"
 
       groups.forEach(g => {
         const det = document.createElement('details'); det.className = 'af-week';
-        if(g.key === openKey) det.open = true;
+        if(openKeys.has(g.key)) det.open = true;
         const tc = g.events.filter(e => !e.closed || g.isPast).length;
         const rc = g.isPast ? 0 : g.events.filter(e => !e.closed && isRec(e)).length;
         const right = g.isPast ? '마감' : ((rc ? '추천 <b>' + rc + '</b> · ' : '') + '전체 ' + g.events.filter(e => !e.closed).length);
         det.innerHTML = '<summary><span>' + g.title + '<small>' + g.period + '</small></span><span class="wc">' + right + '</span></summary><div class="wd"></div>';
         det.querySelector('summary').addEventListener('click', function(e){
           e.preventDefault();
-          if(det.open){ det.open = false; if(openKey === g.key) openKey = null; return; }
-          list.querySelectorAll('details.af-week').forEach(x => { x.open = false; });
-          det.open = true; openKey = g.key;
+          det.open = !det.open; if(det.open) openKeys.add(g.key); else openKeys.delete(g.key);
         });
         const wd = det.querySelector('.wd');
         const byDay = {};
