@@ -2224,7 +2224,7 @@ src="https://www.facebook.com/tr?id=1377010317496207&ev=PageView&noscript=1"
       // 회차별 남성 출생연도 범위 (신청폼에서 출생연도에 맞는 회차에 '추천' 표시)
       lineup: {
         12: {"14:00": "87~94", "17:00": "90~97"}, 13: {"14:00": "92~99", "17:00": "95~02"},
-        18: {"20:00": "91~98"}, 19: {"14:00": "87~94", "17:00": "90~97"}, 20: {"14:00": "86~93", "17:00": "95~02"},
+        18: {"20:00": "93~95"}, 19: {"14:00": "89~92", "17:00": "92~95"}, 20: {"14:00": "87~90", "17:00": "96~99"},
         24: {"20:00": "91~99"}, 25: {"14:00": "92~99", "17:00": "95~02"}, 26: {"14:00": "87~94", "17:00": "93~00"}, 27: {"14:00": "90~97", "17:00": "95~02"}
       }
     },
@@ -2375,7 +2375,8 @@ src="https://www.facebook.com/tr?id=1377010317496207&ev=PageView&noscript=1"
     const form = document.getElementById('apply-form');
     const gv = () => { const r = document.querySelector('input[name="성별"]:checked'); return r ? r.value : ''; };
     const by = () => { const v = parseInt(birthEl ? birthEl.value : '', 10); return (v >= 1950 && v <= 2010) ? v : null; };
-    const isRec = ev => gv() === '남' && by() !== null && ev.range && by() >= ev.range[0] && by() <= ev.range[1];
+    // 남성: 본인 출생연도가 회차 남성 범위 안이면 추천 / 여성: 회차 남성 범위의 중심이 본인과 동갑~4살 연상 사이면 추천
+    const isRec = ev => { if(by() === null || !ev.range) return false; if(gv() === '남') return by() >= ev.range[0] && by() <= ev.range[1]; if(gv() === '여'){ const c = (ev.range[0] + ev.range[1]) / 2; return c >= by() - 4 && c <= by(); } return false; };
 
     const events = ALL_EVENTS.slice().sort((a,b) => (a.year-b.year) || (a.month-b.month) || (a.day-b.day) || a.time.localeCompare(b.time));
     const periodOf = evs => { const f = evs[0], l = evs[evs.length-1]; const a = f.month + '/' + f.day, b = l.month + '/' + l.day; return a === b ? a : a + ' ~ ' + b; };
@@ -2413,12 +2414,14 @@ src="https://www.facebook.com/tr?id=1377010317496207&ev=PageView&noscript=1"
     function render(){
       list.innerHTML = '';
       const male = gv() === '남' && by() !== null;
+      const female = gv() === '여' && by() !== null;
       const total = events.filter(e => !e.closed).length;
       const recTotal = events.filter(e => !e.closed && isRec(e)).length;
       const info = document.createElement('div'); info.className = 'af-reco';
       info.innerHTML = male
         ? by() + '년생에게 잘 맞는 회차 ' + recTotal + '개에 <b>추천</b> 표시를 했어요<small>추천이 아니어도 원하는 일정은 모두 선택할 수 있어요</small>'
-        : (gv() === '여' ? '원하는 남성 연령대의 회차를 골라주세요<small>각 회차의 남성 출생연도를 확인하고 여러 개 선택할 수 있어요</small>'
+        : (female ? by() + '년생이라면, 조금 연상인 남성분들(' + yy(by()-4) + '~' + yy(by()) + '년생, 동갑~4살 연상)이 만나는 회차 ' + recTotal + '개에 <b>추천</b> 표시를 했어요<small>추천이 아니어도 원하는 일정은 모두 선택할 수 있어요</small>'
+        : gv() === '여' ? '원하는 남성 연령대의 회차를 골라주세요<small>각 회차의 남성 출생연도를 확인하고 여러 개 선택할 수 있어요</small>'
           : '성별과 출생연도를 입력하면 잘 맞는 회차에 <b>추천</b> 표시를 해드려요<small>각 회차의 남성 출생연도를 확인하고 여러 개 선택할 수 있어요</small>');
       list.appendChild(info);
 
