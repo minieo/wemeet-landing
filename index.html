@@ -2246,8 +2246,8 @@ src="https://www.facebook.com/tr?id=1377010317496207&ev=PageView&noscript=1"
       },
       lineup: {
         2: {"14:00": "87~93", "17:00": "93~00"}, 3: {"14:00": "90~96", "17:00": "96~02"},
-        8: {"20:00": "93~99"}, 22: {"20:00": "97~05"},
-        9: {"14:00": "91~97", "17:00": "97~05"}, 10: {"14:00": "94~00", "17:00": "89~95"},
+        8: {"20:00": "93~99"}, 22: {"20:00": "97~03"},
+        9: {"14:00": "91~97", "17:00": "97~03"}, 10: {"14:00": "94~00", "17:00": "89~95"},
         16: {"14:00": "87~93", "17:00": "93~00"}, 17: {"14:00": "90~96", "17:00": "96~02"},
         23: {"14:00": "91~97", "17:00": "95~01"}, 24: {"14:00": "89~95", "17:00": "94~00"},
         30: {"14:00": "90~96", "17:00": "87~93"}, 31: {"14:00": "93~99", "17:00": "96~02"}
@@ -2377,7 +2377,24 @@ src="https://www.facebook.com/tr?id=1377010317496207&ev=PageView&noscript=1"
     const gv = () => { const r = document.querySelector('input[name="성별"]:checked'); return r ? r.value : ''; };
     const by = () => { const v = parseInt(birthEl ? birthEl.value : '', 10); return (v >= 1950 && v <= 2010) ? v : null; };
     // 남성: 본인 출생연도가 회차 남성 범위 안이면 추천 / 여성: 회차 남성 범위의 중심이 본인과 동갑~4살 연상 사이면 추천
-    const isRec = ev => { if(by() === null || !ev.range) return false; if(gv() === '남') return by() >= ev.range[0] && by() <= ev.range[1]; if(gv() === '여') return femaleRecSet().has(ev); return false; };
+    const isRec = ev => { if(by() === null || !ev.range) return false; if(gv() === '남') return maleRecSet().has(ev); if(gv() === '여') return femaleRecSet().has(ev); return false; };
+    // 남성: 본인 출생연도가 범위 안인 회차 추천. 범위 안 회차가 없으면(04·05년생 등) 연령대가 가장 가까운 회차 추천
+    const maleCache = { key: null, set: new Set(), near: false };
+    function maleRecSet(){
+      if(maleCache.key === by()) return maleCache.set;
+      const b = by(), set = new Set();
+      const open = ALL_EVENTS.filter(e => !e.closed && !e.wait && e.range);
+      const dist = e => b < e.range[0] ? e.range[0] - b : (b > e.range[1] ? b - e.range[1] : 0);
+      open.forEach(e => { if(dist(e) === 0) set.add(e); });
+      maleCache.near = false;
+      if(set.size === 0 && open.length){
+        const dMin = Math.min.apply(null, open.map(dist));
+        open.forEach(e => { if(dist(e) === dMin) set.add(e); });
+        maleCache.near = true;
+      }
+      maleCache.key = b; maleCache.set = set;
+      return set;
+    }
     // 여성: 동갑~4살 연상 남성 회차 추천. 3개 미만이면(03~05년생 등) 가장 가까운 연령대·가까운 날짜 회차까지 추천
     const femaleCache = { key: null, set: new Set(), near: false };
     function femaleRecSet(){
@@ -2438,7 +2455,7 @@ src="https://www.facebook.com/tr?id=1377010317496207&ev=PageView&noscript=1"
       const recTotal = events.filter(e => !e.closed && isRec(e)).length;
       const info = document.createElement('div'); info.className = 'af-reco';
       info.innerHTML = male
-        ? by() + '년생에게 잘 맞는 회차 ' + recTotal + '개에 <b>추천</b> 표시를 했어요<small>추천이 아니어도 원하는 일정은 모두 선택할 수 있어요</small>'
+        ? (maleCache.near ? by() + '년생분께 연령대가 가장 가까운 회차 ' + recTotal + '개에 <b>추천</b> 표시를 했어요<small>추천이 아니어도 원하는 일정은 모두 선택할 수 있어요</small>' : by() + '년생에게 잘 맞는 회차 ' + recTotal + '개에 <b>추천</b> 표시를 했어요<small>추천이 아니어도 원하는 일정은 모두 선택할 수 있어요</small>')
         : (female ? (femaleCache.near ? by() + '년생분께 연령대가 가장 가까운 회차 ' + recTotal + '개에 <b>추천</b> 표시를 했어요<small>가까운 일정 순으로 골랐어요. 추천이 아니어도 원하는 일정은 모두 선택할 수 있어요</small>' : by() + '년생이라면, 조금 연상인 남성분들(' + yy(by()-4) + '~' + yy(by()) + '년생, 동갑~4살 연상)이 만나는 회차 ' + recTotal + '개에 <b>추천</b> 표시를 했어요<small>추천이 아니어도 원하는 일정은 모두 선택할 수 있어요</small>')
         : gv() === '여' ? '원하는 남성 연령대의 회차를 골라주세요<small>각 회차의 남성 출생연도를 확인하고 여러 개 선택할 수 있어요</small>'
           : '성별과 출생연도를 입력하면 잘 맞는 회차에 <b>추천</b> 표시를 해드려요<small>각 회차의 남성 출생연도를 확인하고 여러 개 선택할 수 있어요</small>');
