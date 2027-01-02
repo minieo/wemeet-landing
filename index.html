@@ -2216,8 +2216,8 @@ src="https://www.facebook.com/tr?id=1377010317496207&ev=PageView&noscript=1"
       activeDays: [5, 6, 12, 13, 18, 19, 20, 24, 25, 26, 27],
       bookableDays: [],
       closedDays: [5, 6, 12, 13, 18, 19, 20, 24, 25, 26, 27],
-      formClosedDays: [24, 25, 26, 27], // 12/24(목)~27(일) 마감 표시
-      couples: { 24: {"20:00": 5}, 25: {"14:00": 4}, 26: {"14:00": 4, "17:00": 4} }, // 12/24~26 실제 매칭 결과
+      formClosedDays: [], // 달이 바뀌어 비움 (1월 결과만 표시)
+      couples: {},
       waitDays: [], // 마감이지만 '대기'로 신청 받는 날짜 (formClosedDays 중에서) — 취소 생기면 연락
       times: ["14:00", "17:00"],
       dayTimes: { 5: ["14:00", "17:00", "20:00"], 18: ["20:00"], 20: ["17:00"], 24: ["20:00"], 25: ["14:00"] },
@@ -2234,10 +2234,10 @@ src="https://www.facebook.com/tr?id=1377010317496207&ev=PageView&noscript=1"
       year: 2027, month: 1, label: "2027년 1월",
       gridId: "cal-grid-1", labelId: "cal-month-label-1",
       activeDays: [2, 3, 8, 9, 10, 16, 17, 22, 23, 24, 30, 31],
-      bookableDays: [2, 3, 8, 9, 10, 16, 17, 22, 23, 24, 30, 31],
-      closedDays: [],
-      formClosedDays: [],
-      couples: {},
+      bookableDays: [3, 8, 9, 10, 16, 17, 22, 23, 24, 30, 31],
+      closedDays: [2],
+      formClosedDays: [2], // 1/2(토) 마감 표시
+      couples: { 2: {"14:00": 3, "17:00": 3} }, // 1/2 실제 매칭 결과
       waitDays: [],
       times: ["14:00", "17:00"],
       dayTimes: { 8: ["20:00"], 22: ["20:00"] }, // 격주 금요일 저녁 회차
@@ -2425,7 +2425,7 @@ src="https://www.facebook.com/tr?id=1377010317496207&ev=PageView&noscript=1"
     events.filter(e => !e.past).forEach(ev => {
       const t = Date.UTC(ev.year, ev.month-1, ev.day);
       if(!cur || (t - prevT) > 3*86400000){ // 4일 이상 떨어지면 새 주차
-        const wk = Math.ceil((ev.day + new Date(ev.year, ev.month-1, 1).getDay()) / 7);
+        const wk = Math.ceil((ev.day + (new Date(ev.year, ev.month-1, 1).getDay() + 6) % 7) / 7); // 월요일 시작 — 일요일은 전날 토요일과 같은 주차
         cur = { key:'g' + groups.length, title: ev.month + '월 ' + wk + '주차', events: [] };
         groups.push(cur);
       }
